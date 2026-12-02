@@ -1,7 +1,7 @@
 "use client";
+import { cibTypescript } from "@coreui/icons";
 import CIcon from "@coreui/icons-react";
 import "../styles/About.css";
-import { cibTypescript } from "@coreui/icons";
 
 export default function About() {
   const ELevelOne = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -96,7 +96,7 @@ export default function About() {
             <h1>Music</h1>
             <p>
               Helps me relax and getting into the zone. Favorite artists
-              currently: Kendrick Lamar, yung kai, d4vd, and Eminem.
+              currently: Kendrick Lamar, yung kai, Joji, and Eminem.
             </p>
           </div>
           <div
@@ -108,8 +108,7 @@ export default function About() {
             <h1>Video Games</h1>
             <p>
               Relieves stress and helps the brain working. Currently playing:
-              Valorant, League of Legends, Honkai Star Rail, and Wuthering
-              Waves.
+              League of Legends, Madden 27.
             </p>
           </div>
           <div
@@ -179,22 +178,6 @@ export default function About() {
                 </div>
               </div>
               <div className={"ProjectIcons"}>
-                <div className={"ProjectIcon React"}>
-                  <i className={"fa-brands fa-react"} />
-                  <h3>React</h3>
-                </div>
-                <div className={"ProjectIcon Nodejs"}>
-                  <i className={"fa-brands fa-node"} />
-                  <h3>Nodejs</h3>
-                </div>
-                <div className={"ProjectIcon TypeScript"}>
-                  <CIcon className={"Icon"} icon={cibTypescript} />
-                  <h3>Typescript</h3>
-                </div>
-                <div className={"ProjectIcon CSS"}>
-                  <i className={"fa-brands fa-css3-alt"} />
-                  <h3>CSS</h3>
-                </div>
                 <div className={"ProjectIcon NextJS"}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -205,9 +188,100 @@ export default function About() {
                   </svg>
                   <h3>Nextjs</h3>
                 </div>
-                <div className={"ProjectIcon HTML"}>
-                  <i className={"fa-brands fa-html5"} />
-                  <h3>HTML</h3>
+                <div className={"ProjectIcon Nodejs"}>
+                  <i className={"fa-brands fa-node"} />
+                  <h3>Nodejs</h3>
+                </div>
+                <div className={"ProjectIcon React"}>
+                  <i className={"fa-brands fa-react"} />
+                  <h3>React</h3>
+                </div>
+                <div className={"ProjectIcon TypeScript"}>
+                  <CIcon className={"Icon"} icon={cibTypescript} />
+                  <h3>Typescript</h3>
+                </div>
+
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div className={"Subsection"}>
+          <a
+            href={"https://lolspotlight.com"}
+            target={"_blank"}
+          >
+            <div
+              className={"Project PJT"}
+              id={"PJT1"}
+              onMouseEnter={ELevelTwo}
+              onMouseLeave={LLevelTwo}
+            >
+              <div className={"ProjectDetails"}>
+                <h1>LoLSpotlight</h1>
+                <div className={"ProjectDescription"}>
+                  <h2>
+                    A League of Legends esports website that aggregates professional match data and historical stats,
+                    presenting them in a clean, easy-to-explore format.
+                  </h2>
+                </div>
+              </div>
+              <div className={"ProjectIcons"}>
+                <div className={"ProjectIcon React"}>
+                  <i className={"fa-brands fa-react"} />
+                  <h3>React</h3>
+                </div>
+                <div className={"ProjectIcon Nodejs"}>
+                  <i className={"fa-brands fa-node"} />
+                  <h3>Python</h3>
+                </div>
+                <div className={"ProjectIcon TypeScript"}>
+                  <CIcon className={"Icon"} icon={cibTypescript} />
+                  <h3>Typescript</h3>
+                </div>
+                <div className={"ProjectIcon MySQL"}>
+                  <i className={"fa-solid fa-database"} />
+                  <h3>MySQL</h3>
+                </div>
+                <div className={"ProjectIcon Go"}>
+                  <i className={"fa-brands fa-golang"} />
+                  <h3>Go</h3>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div className={"Subsection"}>
+          <a
+            href={"https://github.com/devpatel2404/Liminal"}
+            target={"_blank"}
+          >
+            <div
+              className={"Project PJT"}
+              id={"PJT1"}
+              onMouseEnter={ELevelTwo}
+              onMouseLeave={LLevelTwo}
+            >
+              <div className={"ProjectDetails"}>
+                <h1>Liminal</h1>
+                <div className={"ProjectDescription"}>
+                  <h2>
+                    A compiler for Liminal, a statically typed programming language with manual memory management and no garbage collector.
+                  </h2>
+                </div>
+              </div>
+              <div className={"ProjectIcons"}>
+                <div className={"ProjectIcon C"}>
+                  <img src={"/C.png"} />
+                  <h3>C</h3>
+                </div>
+                <div className={"ProjectIcon Cpp"}>
+                  <img src={"/c++-logo.png"} />
+                  <h3>C++</h3>
+                </div>
+                <div className={"ProjectIcon LLVM"}>
+                  <img src={"/llvm.png"} />
+                  <h3>LLVM</h3>
                 </div>
               </div>
             </div>

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./styles/globals.css";
 import Wrapper from "./components/wrapper";
-import { truncateSync } from "fs";
+import "./styles/globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 

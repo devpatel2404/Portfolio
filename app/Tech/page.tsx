@@ -1,7 +1,5 @@
 "use client";
 
-import CIcon from "@coreui/icons-react";
-import "../styles/tech.css";
 import {
   cibApple,
   cibIntellijidea,
@@ -9,7 +7,9 @@ import {
   cibUbuntu,
   cibWebstorm,
 } from "@coreui/icons";
+import CIcon from "@coreui/icons-react";
 import Image from "next/image";
+import "../styles/tech.css";
 
 export default function Tech() {
   const focused = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -163,114 +163,6 @@ export default function Tech() {
               </div>
               <div className={"ItemText"}>
                 <h1>CyberPowerPC GXiVR8060A5</h1>
-              </div>
-              <i
-                className={"fa-solid fa-arrow-up-right-from-square ExternalLink"}
-              />
-            </div>
-          </a>
-          <a
-            target={"_blank"}
-            href={"https://www.razer.com/gaming-mice/razer-deathadder-v3"}
-            aria-label={"Link to buy DeathAdder"}
-          >
-            <div
-              className={"TechItem TechChangeFocus"}
-              id={"TC5"}
-              onMouseEnter={focused}
-              onMouseLeave={unfocused}
-            >
-              <div className={"DImage"}>
-                <Image
-                  src={"/Mouse.webp"}
-                  alt={"razer-deathadder-v3 mouse"}
-                  width={160}
-                  height={160}
-                />
-              </div>
-              <div className={"ItemText"}>
-                <h1>Razer DeathAdder v3</h1>
-              </div>
-              <i
-                className={"fa-solid fa-arrow-up-right-from-square ExternalLink"}
-              />
-            </div>
-          </a>
-          <a
-            target={"_blank"}
-            href={"https://www.logitechg.com/en-us/products/gaming-keyboards/g513-backlit-mechanical-gaming-keyboard.920-009322.html"}
-            aria-label={"Link to buy Logitech G513"}
-          >
-            <div
-              className="TechItem TechChangeFocus"
-              id={"TC6"}
-              onMouseEnter={focused}
-              onMouseLeave={unfocused}
-            >
-              <div className={"DImage"}>
-                <Image
-                  src={"/G513.webp"}
-                  alt={"Logitech G513 Keyboard."}
-                  width={160}
-                  height={160}
-                />
-              </div>
-              <div className={"ItemText"}>
-                <h1>Logitech G513 Keyboard</h1>
-              </div>
-              <i
-                className={"fa-solid fa-arrow-up-right-from-square ExternalLink"}
-              />
-            </div>
-          </a>
-          <a
-            target={"_blank"}
-            href={"https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-s"}
-            aria-label={"Link to buy Sony WH-1000XM5"}
-          >
-            <div
-              className={"TechItem TechChangeFocus"}
-              id={"TC7"}
-              onMouseEnter={focused}
-              onMouseLeave={unfocused}
-            >
-              <div className={"DImage"}>
-                <Image
-                  src={"/headphones.webp"}
-                  alt={"Sony WH-1000XM5"}
-                  height={160}
-                  width={160}
-                />
-              </div>
-              <div className={"ItemText"}>
-                <h1>Sony WH-1000XM5</h1>
-              </div>
-              <i
-                className={"fa-solid fa-arrow-up-right-from-square ExternalLink"}
-              />
-            </div>
-          </a>
-          <a
-            target={"_blank"}
-            href={"https://www.bestbuy.com/site/samsung-34-viewfinity-s5-ultrawide-qhd-100hz-amd-freesync-monitor-with-hdr10-displayport-hdmi-black/6532277.p?skuId=6532277"}
-            aria-label={"Link to buy Samsung ViewFinity UltraWide"}
-          >
-            <div
-              className={"TechItem TechChangeFocus"}
-              id={"TC8"}
-              onMouseEnter={focused}
-              onMouseLeave={unfocused}
-            >
-              <div className={"DImage"}>
-                <Image
-                  src={"/Monitor.webp"}
-                  alt={"Samsung ViewFinity."}
-                  width={160}
-                  height={160}
-                />
-              </div>
-              <div className={"ItemText"}>
-                <h1>Samsung 34&quot; ViewFinity</h1>
               </div>
               <i
                 className={"fa-solid fa-arrow-up-right-from-square ExternalLink"}

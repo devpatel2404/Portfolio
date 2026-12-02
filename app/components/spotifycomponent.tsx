@@ -1,14 +1,16 @@
-import { useEffect, useState } from "react";
-import "../types/spotifytype";
-import "../styles/spotify.css";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import "../styles/spotify.css";
+import "../types/spotifytype";
 
 export default function Spotify() {
   const [data, setData] = useState<SpotifyResponse>({
     Current: null,
-    Tracks: null,
-    Artists: null,
+    TopTracks: null,
+    TopArtists: null,
     Recent: null,
+    HotArtists: null,
+    HotTracks: null,
   });
 
   let interval: ReturnType<typeof setInterval>;
@@ -52,9 +54,11 @@ export default function Spotify() {
 
       setData((prev) => ({
         Current: results.Current !== null ? results.Current : prev.Current,
-        Tracks: results.Tracks !== null ? results.Tracks : prev.Tracks,
-        Artists: results.Artists !== null ? results.Artists : prev.Artists,
+        TopTracks: results.TopTracks !== null ? results.TopTracks : prev.TopTracks,
+        TopArtists: results.TopArtists !== null ? results.TopArtists : prev.TopArtists,
         Recent: results.Recent !== null ? results.Recent : prev.Recent,
+        HotArtists: results.HotArtists !== null ? results.HotArtists : prev.HotArtists,
+        HotTracks: results.HotTracks !== null ? results.HotTracks : prev.HotTracks,
       }));
     } catch (err) {
       console.error("Errors with fetching: ", err);
@@ -168,8 +172,8 @@ export default function Spotify() {
                 <Image
                   src={data.Current.imageLink}
                   alt={"Album Cover"}
-                  width={226}
-                  height={226}
+                  width={270}
+                  height={270}
                   className={"MainTrackCover"}
                   priority={true}
                   placeholder={"blur"}
@@ -207,42 +211,66 @@ export default function Spotify() {
             )}
         </div>
         <div className="OtherInformation">
-          {(data.Recent !== null) &&
+          {(data.Recent != null) &&
             (
               <div className={"Options"}>
-                <h1
-                  className={(current === "Recents" ? "Highlight" : "") +
-                    " Item"}
-                  id={"Recents"}
-                  onClick={changeCurrent}
-                >
-                  Recents
-                </h1>
-                <h1
-                  className={(current === "Artists" ? "Highlight" : "") +
-                    " Item"}
-                  id={"Artists"}
-                  onClick={changeCurrent}
-                >
-                  Artists
-                </h1>
-                <h1
-                  className={(current === "Tracks" ? "Highlight" : "") +
-                    " Item"}
-                  id={"Tracks"}
-                  onClick={changeCurrent}
-                >
-                  Tracks
-                </h1>
+                <div className={"OptionsRow1"}>
+                  <h1
+                    className={(current === "Recents" ? "Highlight" : "") +
+                      " Item"}
+                    id={"Recents"}
+                    onClick={changeCurrent}
+                  >
+                    Recents
+                  </h1>
+                  <h1
+                    className={(current === "TopArtists" ? "Highlight" : "") +
+                      " Item"}
+                    id={"TopArtists"}
+                    onClick={changeCurrent}
+                  >
+                    Top Artists
+                  </h1>
+                  <h1
+                    className={(current === "TopTracks" ? "Highlight" : "") +
+                      " Item"}
+                    id={"TopTracks"}
+                    onClick={changeCurrent}
+                  >
+                    Top Tracks
+                  </h1>
+                </div>
+                <div className={"OptionsRow2"}>
+                  <h1
+                    className={(current === "HotArtists" ? "Highlight" : "") +
+                      " Item"}
+                    id={"HotArtists"}
+                    onClick={changeCurrent}
+                  >
+                    Hot Artists
+                  </h1>
+                  <h1
+                    className={(current === "HotTracks" ? "Highlight" : "") +
+                      " Item"}
+                    id={"HotTracks"}
+                    onClick={changeCurrent}
+                  >
+                    Hot Tracks
+                  </h1>
+                </div>
               </div>
             )}
           <div className={"OtherContent"}>
-            {current === "Recents" && data.Recent !== null &&
+            {current === "Recents" && data.Recent != null &&
               (mapTracks(data.Recent))}
-            {current === "Artists" && data.Artists !== null &&
-              (mapTopArtists(data.Artists))}
-            {current === "Tracks" && data.Tracks !== null &&
-              (mapTracks(data.Tracks))}
+            {current === "TopArtists" && data.TopArtists != null &&
+              (mapTopArtists(data.TopArtists))}
+            {current === "TopTracks" && data.TopTracks != null &&
+              (mapTracks(data.TopTracks))}
+            {current === "HotArtists" && data.HotArtists != null &&
+              (mapTopArtists(data.HotArtists))}
+            {current === "HotTracks" && data.HotTracks != null &&
+              (mapTracks(data.HotTracks))}
           </div>
         </div>
       </div>

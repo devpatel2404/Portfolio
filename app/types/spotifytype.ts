@@ -28,9 +28,11 @@ interface SpotifyArtist {
 
 interface SpotifyResponse {
   Current: SpotifyCurrentTrack | null;
-  Artists: SpotifyArtist[] | null;
   Recent: Track[] | null;
-  Tracks: Track[] | null;
+  TopArtists: SpotifyArtist[] | null;
+  TopTracks: Track[] | null;
+  HotArtists: SpotifyArtist[] | null;
+  HotTracks: Track[] | null;
 }
 
 interface Image {

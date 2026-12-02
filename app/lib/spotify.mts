@@ -1,16 +1,15 @@
-import * as dotenv from "dotenv";
-import { Config, Context } from "@netlify/functions";
-import fetch, { RequestInit } from "node-fetch";
+import { Config } from "@netlify/functions";
 import { createClient } from "@supabase/supabase-js";
+import fetch, { RequestInit } from "node-fetch";
 import "../types/spotifytype";
 
 const clientId = process.env.SPOTIFY_CLIENT_ID;
 const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
 const refreshtoken = process.env.SPOTIFY_REFRESH_TOKEN;
 const code = process.env.SPOTIFY_CODE;
+const uuid = process.env.SUPABASE_UUID;
 const url = process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SECRET_KEY;
-const uuid = process.env.SUPABASE_UUID;
 let accessToken = "";
 
 async function refreshToken() {
@@ -84,23 +83,22 @@ async function generalFetch(url, options?: RequestInit) {
 
 async function saveData(
   current: SpotifyCurrentTrack | null,
-  artists: SpotifyArtist[] | null,
+  topartists: SpotifyArtist[] | null,
   recent: Track[] | null,
-  tracks: Track[] | null,
+  toptracks: Track[] | null,
+  hotartists: SpotifyArtist[] | null,
+  hottracks: Track[] | null,
 ) {
-  if (url === undefined || key === undefined || uuid === undefined) {
+  if (
+    url === undefined || key == undefined || uuid === undefined
+  ) {
     console.log("Bad configuration: ", { url, key, uuid });
     return false;
   }
 
   const supabase = createClient(url, key);
-  const supaResponse = await supabase.from("spotifydata").select().eq(
-    "id",
-    uuid,
-  ).limit(1);
-  const supaData: SpotifyResponse = supaResponse.data?.at(0)?.data ?? {};
-
-  if (supaResponse.error) {
+  const supaResponse = await supabase.from("spotifydata").select("*");
+  if (supaResponse.error || !supaResponse) {
     console.error(
       "Error when retrieving data: ",
       supaResponse.error.stack || supaResponse.error,
@@ -108,21 +106,21 @@ async function saveData(
     return false;
   }
 
+  const supaData: SpotifyResponse = supaResponse.data[0].data ?? {};
+
   const dataToSend = {
     id: uuid,
     data: {
       Current: current !== null ? current : supaData.Current,
-      Artists: artists !== null ? artists : supaData.Artists,
+      TopArtists: topartists !== null ? topartists : supaData.TopArtists,
       Recent: recent !== null ? recent : supaData.Recent,
-      Tracks: tracks !== null ? tracks : supaData.Tracks,
+      TopTracks: toptracks !== null ? toptracks : supaData.TopTracks,
+      HotArtists: topartists !== null ? hotartists : supaData.HotArtists,
+      HotTracks: toptracks !== null ? hottracks : supaData.HotTracks,
     },
   };
 
-  if (dataToSend.data.Current === null) {
-    console.log("No Current the data is: ", JSON.stringify(dataToSend.data));
-    return false;
-  }
-
+  console.log("Data Being Sent: " + JSON.stringify(dataToSend));
   const res = await supabase.from("spotifydata").upsert([dataToSend]);
 
   if (res.error !== null) {
@@ -266,7 +264,7 @@ async function getCurrent() {
   }
 
   const url = new URL(
-    "Https://api.spotify.com/v1/me/player/currently-playing",
+    "https://api.spotify.com/v1/me/player/currently-playing",
   );
 
   const options: RequestInit = {
@@ -296,14 +294,42 @@ async function getCurrent() {
   }
 }
 
-async function getArtist() {
+async function getTopArtist() {
   if (!clientId || !refreshtoken || !code) {
     console.log("Something is not correctly found");
     return [];
   }
 
   const url = new URL(
-    "Https://api.spotify.com/v1/me/top/artists?limit=5&offset=0",
+    "Https://api.spotify.com/v1/me/top/artists?time_range=long_term&limit=5",
+  );
+
+  const options: RequestInit = {
+    method: "GET",
+    headers: {
+      Authorization: "Bearer " + accessToken,
+    },
+  };
+
+  try {
+    const response = await generalFetch(url, options);
+    const body = await response.json();
+    const data = await getArtistInfo(body);
+    return data;
+  } catch (err) {
+    console.error("getArtist(): Error during fetch: ", err);
+    return [];
+  }
+}
+
+async function getHotArtist() {
+  if (!clientId || !refreshtoken || !code) {
+    console.log("Something is not correctly found");
+    return [];
+  }
+
+  const url = new URL(
+    "Https://api.spotify.com/v1/me/top/artists?time_range=short_term&limit=5",
   );
 
   const options: RequestInit = {
@@ -352,14 +378,42 @@ async function getRecent() {
   }
 }
 
-async function getTrack() {
+async function getHotTrack() {
   if (!clientId || !refreshtoken || !code) {
     console.log("Something is not correctly found");
     return [];
   }
 
   const url = new URL(
-    "Https://api.spotify.com/v1/me/top/tracks?limit=5&offset=0",
+    "Https://api.spotify.com/v1/me/top/tracks?time_range=short_term&limit=5",
+  );
+
+  const options: RequestInit = {
+    method: "GET",
+    headers: {
+      Authorization: "Bearer " + accessToken,
+    },
+  };
+
+  try {
+    const response = await generalFetch(url, options);
+    const body = await response.json();
+    const data: Track[] = await getTrackInfo(body);
+    return data;
+  } catch (err) {
+    console.error("Error during fetch: ", err);
+    return [];
+  }
+}
+
+async function getTopTrack() {
+  if (!clientId || !refreshtoken || !code) {
+    console.log("Something is not correctly found");
+    return [];
+  }
+
+  const url = new URL(
+    "Https://api.spotify.com/v1/me/top/tracks?time_range=long_term&limit=5",
   );
 
   const options: RequestInit = {
@@ -385,14 +439,29 @@ export default async function handler(req: Request) {
     await refreshToken();
   }
 
+  console.log("Starting to get Spotify Data");
+
   const { next_run } = await req.json();
 
-  const tracks = await getTrack();
-  const artists = await getArtist();
+  const topTracks = await getTopTrack();
+  const topArtists = await getTopArtist();
+  const hotTracks = await getHotTrack();
+  const hotArtists = await getHotArtist();
   const recently = await getRecent();
   const current = await getCurrent();
 
-  saveData(current, artists, recently, tracks);
+  const resp: SpotifyResponse = {
+    Current: current,
+    Recent: recently,
+    TopTracks: topTracks,
+    TopArtists: topArtists,
+    HotTracks: hotTracks,
+    HotArtists: hotArtists
+  };
+
+  console.log("Data: " + JSON.stringify(resp));
+
+  saveData(current, topArtists, recently, topTracks, hotArtists, hotTracks);
 
   return new Response("OK", { status: 200 });
 }

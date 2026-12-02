@@ -23,7 +23,7 @@
 .Spotify {
   color: var(--text);
   margin: 1rem 1rem;
-  height: 376px;
+  height: 400px;
   display: flex;
   flex-direction: row;
 }
@@ -48,8 +48,8 @@
   width: 100%;
   height: 100%;
   background-color: var(--SpotifyBackground);
-  padding: 1rem 1rem;
-  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
   animation: PushingRight 0.3s cubic-bezier(0.3, 0.6, 0.8, 1) forwards;
 }
 
@@ -64,7 +64,6 @@
 .CurrentTrackInfo {
   display: flex;
   flex-direction: row;
-  margin: 0.5rem 0;
 }
 
 .Spotify a:hover {
@@ -83,21 +82,28 @@
 .OtherInformation {
   margin-left: 2rem;
   width: 100%;
-  border-radius: 1rem;
+  border-radius: 0.5rem;
 }
 
 .Options h1 {
-  width: 80px;
+  width: 100px;
   text-align: center;
 }
 
 .Options {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: space-evenly;
   padding: 0.25rem 0;
   color: var(--text);
   animation: SmallFall 0.3s cubic-bezier(0.3, 0.6, 0.8, 1);
+}
+
+.OptionsRow1,
+.OptionsRow2 {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
 }
 
 .OtherContent {
@@ -119,13 +125,9 @@
   display: flex;
   flex-direction: row;
   background-color: var(--SpotifyBackground);
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   padding: 0.375rem 1rem;
   animation: PushingLeft 0.3s cubic-bezier(0.3, 0.6, 0.8, 1) forwards;
-}
-
-.SmallerAlbum {
-  border-radius: 50%;
 }
 
 .SmallerItem h1,
@@ -164,6 +166,7 @@
 
 .SmallerAlbum {
   height: 48px;
+  border-radius: 0.5rem;
 }
 
 .SpotifyTitle {
